@@ -31,23 +31,24 @@ def count_neighbors (grid: np.ndarray) -> np.ndarray:
     return N + S + W + E + NW + NE + SW + SE
 
 
-def compute_next_frame (grid: np.ndarray) -> np.ndarray:
+def compute_next_frame (grid: np.ndarray, rule: dict) -> np.ndarray:
     """
     Compute the next frame from the grid
     For more info on the rules check the wiki: https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life
 
     :param grid: The grid of cells
+    :param rule: The rules to follow
     :return: The next frame
     """
     neighbors = count_neighbors(grid)
 
     # Rule 1: Dead or alive cell with 3 neighbors became alive
-    birth = (neighbors == 3)
+    birth_mask = np.isin(neighbors, rule['birth']) & (grid == 0)
 
     # Rule 2: The cell needs to be alive and has two neighbors
-    survive = (grid == 1) & (neighbors == 2)
+    survive_mask = np.isin(neighbors, rule['survive']) & (grid == 1)
 
     # The new grid is the combination of both (OR logics)
     # If birth is True OR survive is True, the cell will be 1
-    new_grid = birth | survive
+    new_grid = birth_mask | survive_mask
     return new_grid.astype(int)

@@ -68,7 +68,7 @@ class GameOfLifeApp:
             self.handle_input()
 
             if not self.paused:
-                self.grid = engine.compute_next_frame(self.grid)
+                self.grid = engine.compute_next_frame(self.grid, settings.CURRENT_RULE)
 
             self.draw()
             self.clock.tick(settings.FPS)
