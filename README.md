@@ -42,7 +42,7 @@ Run the main script to start the simulation:
 +-------------------+------------------------------------------+
 | Key / Action	    | Function                                 |
 | SPACE	            | Pause / Resume the simulation            |
-| R	            | Reset the grid (Randomizes cells)        |
+| R	                | Reset the grid (Randomizes cells)        |
 | Left Mouse Click  | Draw/Revive cells at the cursor location |
 | Close Window	    | Quit the application                     |
 +-------------------+------------------------------------------+
